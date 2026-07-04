@@ -1,0 +1,6 @@
+# Umbrales de detección de regresión (ver src/regression_detector/regression.py)
+max_accuracy_drop: 0.05           # caída absoluta de accuracy global → FAIL
+max_slice_accuracy_drop: 0.10     # caída absoluta en cualquier slice (categoría/dificultad) → FAIL
+max_parse_error_rate: 0.05        # tasa de respuestas no parseables → FAIL
+max_cost_increase_pct: 50         # aumento % de costo total → WARN
+max_latency_p95_increase_pct: 100 # aumento % de latencia p95 → WARN
