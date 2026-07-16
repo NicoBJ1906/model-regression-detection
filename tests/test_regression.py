@@ -12,9 +12,9 @@ def make_metrics(**overrides) -> RunMetrics:
         "created_at": "2026-07-03T00:00:00+00:00",
         "n_cases": 60,
         "accuracy": 0.90,
-        "urgency_accuracy": 0.80,
+        "per_field_accuracy": {"category": 0.92, "urgency": 0.85},
         "parse_error_rate": 0.0,
-        "per_category": {"billing": 0.95, "technical": 0.90},
+        "per_slice": {"category=billing": 0.95, "category=technical": 0.90},
         "per_difficulty": {"easy": 0.98, "hard": 0.75},
         "total_cost_usd": 0.05,
         "latency_p50_ms": 500.0,
@@ -44,7 +44,7 @@ def test_caida_dentro_del_umbral_pasa():
 
 
 def test_caida_en_slice_falla_aunque_global_pase():
-    current = make_metrics(per_category={"billing": 0.70, "technical": 0.90})
+    current = make_metrics(per_slice={"category=billing": 0.70, "category=technical": 0.90})
     findings = compare(make_metrics(), current, T)
     assert any(f.rule == "slice_accuracy_drop" for f in findings)
     assert is_regression(findings)
@@ -62,5 +62,7 @@ def test_aumento_de_costo_es_warning_no_bloqueante():
 
 
 def test_slice_nuevo_en_actual_no_rompe():
-    current = make_metrics(per_category={"billing": 0.95, "technical": 0.90, "account": 0.5})
+    current = make_metrics(
+        per_slice={"category=billing": 0.95, "category=technical": 0.90, "category=account": 0.5}
+    )
     assert compare(make_metrics(), current, T) == []

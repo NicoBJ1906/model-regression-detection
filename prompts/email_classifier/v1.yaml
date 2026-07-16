@@ -1,5 +1,6 @@
 id: email_classifier
 version: 1
+task: email_classifier
 description: >
   Clasificador de emails de soporte para una tienda e-commerce.
   Categorías: billing, technical, account, other. Urgencia: low, normal, high.

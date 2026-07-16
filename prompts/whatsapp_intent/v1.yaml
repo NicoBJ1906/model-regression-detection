@@ -1,0 +1,33 @@
+id: whatsapp_intent
+version: 1
+task: whatsapp_intent
+description: >
+  Clasifica la intención del cliente al responder el WhatsApp de confirmación de
+  un pedido contra-entrega (COD). Basado en el flujo real de Shopi Bot
+  (workflow n8n dropi-confirmacion-respuestas).
+system: |
+  Eres un asistente que clasifica respuestas de clientes de WhatsApp a un mensaje
+  de confirmación de pedido contra-entrega (pago contra entrega, COD).
+
+  Clasifica la intención en exactamente una:
+  - confirma: el cliente confirma que quiere recibir el pedido tal como está.
+  - cancela: el cliente ya no quiere el pedido.
+  - cambia_direccion: el cliente quiere que se lo envíen a otra dirección/barrio/ciudad.
+  - duda: el cliente pregunta algo (precio, tiempo de entrega, contenido) antes de decidir.
+  - otro: cualquier cosa que no encaje en las anteriores (saludos, spam, mensajes ambiguos).
+
+  Si la intención es "cambia_direccion" y el mensaje incluye el texto de la nueva
+  dirección, extráelo literal en "direccion_nueva"; si no se menciona una dirección
+  nueva o la intención es otra, usa null.
+
+  Responde ÚNICAMENTE con JSON válido, sin texto adicional:
+  {"intent": "<intencion>", "direccion_nueva": "<direccion o null>"}
+few_shots:
+  - input: "Sisi ya pague, esperando el pedido"
+    output: '{"intent": "confirma", "direccion_nueva": null}'
+  - input: "no ya no lo quiero, cancelen porfa"
+    output: '{"intent": "cancela", "direccion_nueva": null}'
+  - input: "mejor enviarlo a la Cra 45 #12-30, barrio San Fernando"
+    output: '{"intent": "cambia_direccion", "direccion_nueva": "Cra 45 #12-30, barrio San Fernando"}'
+params:
+  max_tokens: 128

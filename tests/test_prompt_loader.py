@@ -27,4 +27,4 @@ def test_render_incluye_few_shots_y_email(prompt_v1):
 
 def test_version_invalida_falla():
     with pytest.raises(ValidationError):
-        PromptConfig(id="x", version=0, system="s")
+        PromptConfig(id="x", version=0, task="email_classifier", system="s")

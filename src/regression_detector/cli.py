@@ -20,6 +20,8 @@ from .providers.fake import FakeClient
 from .providers.registry import get_model
 from .regression import compare as compare_runs
 from .regression import is_regression, load_thresholds
+from .tasks.base import Task
+from .tasks.registry import get_task
 
 # Consolas Windows heredadas usan cp1252 y rompen con caracteres del reporte.
 for stream in (sys.stdout, sys.stderr):
@@ -30,9 +32,9 @@ app = typer.Typer(help="CI/CD para prompts: detecta regresiones contra un golden
 console = Console()
 
 
-def _build_client(model: str, fake: bool) -> LLMClient:
+def _build_client(model: str, fake: bool, task: Task) -> LLMClient:
     if fake:
-        return FakeClient(responder=_fake_responder)
+        return FakeClient(responder=task.fake_responder)
     provider = get_model(model).provider
     if provider == "anthropic":
         from .providers.anthropic_client import AnthropicClient
@@ -45,26 +47,11 @@ def _build_client(model: str, fake: bool) -> LLMClient:
     raise typer.BadParameter(f"Proveedor desconocido para el modelo {model}")
 
 
-def _fake_responder(prompt: str) -> str:
-    """Clasificador de juguete por keywords — permite demo/CI sin API keys."""
-    # Solo el email final; los few-shots del prompt también contienen keywords.
-    text = prompt.split("Email:")[-1].lower()
-    if any(w in text for w in ("factura", "cobro", "pago", "invoice", "charge", "refund")):
-        category = "billing"
-    elif any(w in text for w in ("error", "crash", "bug", "falla", "no funciona", "down")):
-        category = "technical"
-    elif any(w in text for w in ("contraseña", "password", "cuenta", "login", "account")):
-        category = "account"
-    else:
-        category = "other"
-    urgency = "high" if any(w in text for w in ("urgente", "urgent", "ya", "asap")) else "normal"
-    return f'{{"category": "{category}", "urgency": "{urgency}"}}'
-
-
 @app.command()
 def run(
     prompt: Path = typer.Option(..., help="Ruta al YAML del prompt versionado"),
     dataset: Path = typer.Option(..., help="Ruta al golden dataset JSONL"),
+    task: str = typer.Option(None, help="task_id del registry (default: el del prompt)"),
     model: str = typer.Option("claude-haiku-4-5", help="Modelo del registry"),
     db: Path = typer.Option(Path("runs.db"), help="SQLite de runs"),
     workers: int = typer.Option(4, help="Concurrencia de llamadas"),
@@ -73,14 +60,21 @@ def run(
     """Evalúa el prompt contra el golden dataset y guarda el run."""
     prompt_config = load_prompt(prompt)
     cases = load_dataset(dataset)
-    client = _build_client(model, fake)
+    task_obj = get_task(task or prompt_config.task)
+    client = _build_client(model, fake, task_obj)
 
     console.print(
         f"Evaluando [bold]{prompt_config.id} v{prompt_config.version}[/] "
         f"con [bold]{model}{' (fake)' if fake else ''}[/] sobre {len(cases)} casos..."
     )
     metrics, results = run_eval(
-        cases, prompt_config, client, model, dataset_fingerprint(dataset), max_workers=workers
+        cases,
+        prompt_config,
+        task_obj,
+        client,
+        model,
+        dataset_fingerprint(dataset),
+        max_workers=workers,
     )
     run_id = RunStore(db).save_run(metrics, results)
 

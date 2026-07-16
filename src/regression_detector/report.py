@@ -27,12 +27,13 @@ def to_markdown(
 
     b = baseline
     lines += [
-        row("Accuracy (categoría)", f"{current.accuracy:.1%}", f"{b.accuracy:.1%}" if b else None),
-        row(
-            "Accuracy (urgencia)",
-            f"{current.urgency_accuracy:.1%}",
-            f"{b.urgency_accuracy:.1%}" if b else None,
-        ),
+        row("Accuracy global", f"{current.accuracy:.1%}", f"{b.accuracy:.1%}" if b else None),
+    ]
+    for field, acc in current.per_field_accuracy.items():
+        base_acc = b.per_field_accuracy.get(field) if b else None
+        base_str = f"{base_acc:.1%}" if base_acc is not None else None
+        lines.append(row(f"Accuracy campo `{field}`", f"{acc:.1%}", base_str))
+    lines += [
         row(
             "Errores de parseo",
             f"{current.parse_error_rate:.1%}",
@@ -52,7 +53,7 @@ def to_markdown(
 
     lines += ["", "### Accuracy por slice", ""]
     slices_by_title = [
-        ("Categoría", current.per_category),
+        ("Dominio", current.per_slice),
         ("Dificultad", current.per_difficulty),
     ]
     for title, slices in slices_by_title:

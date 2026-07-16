@@ -83,7 +83,7 @@ class RunStore:
             "SELECT result_json FROM case_results WHERE run_id = ?", (run_id,)
         ).fetchall()
         results = [CaseResult.model_validate_json(r[0]) for r in rows]
-        return [r for r in results if not r.category_correct]
+        return [r for r in results if not r.all_correct]
 
     def export_run_json(self, run_id: str, path: str | Path) -> None:
         """Exporta métricas a JSON plano (útil para versionar el baseline en git)."""

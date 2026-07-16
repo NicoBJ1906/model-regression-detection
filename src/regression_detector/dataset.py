@@ -7,14 +7,11 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-from .feature import Category, Urgency
-
 
 class GoldenCase(BaseModel):
     id: str
     text: str
-    expected_category: Category
-    expected_urgency: Urgency
+    expected: dict[str, str | None]
     expected_difficulty: str  # easy | medium | hard
     lang: str = "es"
 

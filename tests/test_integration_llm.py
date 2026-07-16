@@ -9,6 +9,7 @@ import pytest
 
 from regression_detector.dataset import load_dataset
 from regression_detector.evaluator import run_eval
+from regression_detector.tasks.email_classifier import TASK as EMAIL_TASK
 
 pytestmark = pytest.mark.llm
 
@@ -19,7 +20,13 @@ def test_haiku_clasifica_casos_faciles(prompt_v1, dataset_path):
 
     easy_cases = [c for c in load_dataset(dataset_path) if c.expected_difficulty == "easy"][:5]
     metrics, results = run_eval(
-        easy_cases, prompt_v1, AnthropicClient(), "claude-haiku-4-5", "test", max_workers=2
+        easy_cases,
+        prompt_v1,
+        EMAIL_TASK,
+        AnthropicClient(),
+        "claude-haiku-4-5",
+        "test",
+        max_workers=2,
     )
     assert metrics.parse_error_rate == 0.0, [r.parse_error for r in results]
     assert metrics.accuracy >= 0.8

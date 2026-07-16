@@ -49,7 +49,7 @@ def compare(baseline: RunMetrics, current: RunMetrics, t: Thresholds) -> list[Fi
         )
 
     for slice_name, base_slices, cur_slices in [
-        ("categoría", baseline.per_category, current.per_category),
+        ("dominio", baseline.per_slice, current.per_slice),
         ("dificultad", baseline.per_difficulty, current.per_difficulty),
     ]:
         for key, base_acc in base_slices.items():

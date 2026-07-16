@@ -1,0 +1,30 @@
+{"id": "w01", "text": "Sisi ya pague, esperando el pedido", "expected": {"intent": "confirma", "direccion_nueva": null}, "expected_difficulty": "easy", "lang": "es"}
+{"id": "w02", "text": "dale confirmo, mandenlo", "expected": {"intent": "confirma", "direccion_nueva": null}, "expected_difficulty": "easy", "lang": "es"}
+{"id": "w03", "text": "listo hermano, ahi espero", "expected": {"intent": "confirma", "direccion_nueva": null}, "expected_difficulty": "medium", "lang": "es"}
+{"id": "w04", "text": "si señor, confirmo el pedido", "expected": {"intent": "confirma", "direccion_nueva": null}, "expected_difficulty": "easy", "lang": "es"}
+{"id": "w05", "text": "sip todo bien, gracias", "expected": {"intent": "confirma", "direccion_nueva": null}, "expected_difficulty": "medium", "lang": "es"}
+{"id": "w06", "text": "no ya no lo quiero, cancelen porfa", "expected": {"intent": "cancela", "direccion_nueva": null}, "expected_difficulty": "easy", "lang": "es"}
+{"id": "w07", "text": "cancela ese pedido ya no me interesa", "expected": {"intent": "cancela", "direccion_nueva": null}, "expected_difficulty": "easy", "lang": "es"}
+{"id": "w08", "text": "no gracias ya compre en otro lado", "expected": {"intent": "cancela", "direccion_nueva": null}, "expected_difficulty": "medium", "lang": "es"}
+{"id": "w09", "text": "mejor no, devuelvanlo", "expected": {"intent": "cancela", "direccion_nueva": null}, "expected_difficulty": "hard", "lang": "es"}
+{"id": "w10", "text": "ya no ocupo eso, no era lo que pensaba", "expected": {"intent": "cancela", "direccion_nueva": null}, "expected_difficulty": "medium", "lang": "es"}
+{"id": "w11", "text": "mejor enviarlo a la Cra 45 #12-30, barrio San Fernando", "expected": {"intent": "cambia_direccion", "direccion_nueva": "Cra 45 #12-30, barrio San Fernando"}, "expected_difficulty": "easy", "lang": "es"}
+{"id": "w12", "text": "espere, cambien la direccion a Calle 80 #23-15 apto 302", "expected": {"intent": "cambia_direccion", "direccion_nueva": "Calle 80 #23-15 apto 302"}, "expected_difficulty": "easy", "lang": "es"}
+{"id": "w13", "text": "no era esa dirreccion, es en el barrio la esperanza mz 4 casa 12", "expected": {"intent": "cambia_direccion", "direccion_nueva": "barrio la esperanza mz 4 casa 12"}, "expected_difficulty": "hard", "lang": "es"}
+{"id": "w14", "text": "confirmo pero enviarlo mejor a la casa de mi mama, Cll 10 #5-20", "expected": {"intent": "cambia_direccion", "direccion_nueva": "Cll 10 #5-20"}, "expected_difficulty": "hard", "lang": "es"}
+{"id": "w15", "text": "puede ser a otra direccion, ya se las paso", "expected": {"intent": "cambia_direccion", "direccion_nueva": null}, "expected_difficulty": "hard", "lang": "es"}
+{"id": "w16", "text": "cuanto vale el envio?", "expected": {"intent": "duda", "direccion_nueva": null}, "expected_difficulty": "easy", "lang": "es"}
+{"id": "w17", "text": "en cuanto tiempo llega el pedido", "expected": {"intent": "duda", "direccion_nueva": null}, "expected_difficulty": "easy", "lang": "es"}
+{"id": "w18", "text": "eso trae garantia o no?", "expected": {"intent": "duda", "direccion_nueva": null}, "expected_difficulty": "medium", "lang": "es"}
+{"id": "w19", "text": "de que color viene el producto", "expected": {"intent": "duda", "direccion_nueva": null}, "expected_difficulty": "medium", "lang": "es"}
+{"id": "w20", "text": "puedo pagar con tarjeta cuando llegue?", "expected": {"intent": "duda", "direccion_nueva": null}, "expected_difficulty": "medium", "lang": "es"}
+{"id": "w21", "text": "hola buenos dias", "expected": {"intent": "otro", "direccion_nueva": null}, "expected_difficulty": "easy", "lang": "es"}
+{"id": "w22", "text": "quien es", "expected": {"intent": "otro", "direccion_nueva": null}, "expected_difficulty": "medium", "lang": "es"}
+{"id": "w23", "text": "jajaja", "expected": {"intent": "otro", "direccion_nueva": null}, "expected_difficulty": "hard", "lang": "es"}
+{"id": "w24", "text": "ok", "expected": {"intent": "otro", "direccion_nueva": null}, "expected_difficulty": "hard", "lang": "es"}
+{"id": "w25", "text": "gracias por la info", "expected": {"intent": "otro", "direccion_nueva": null}, "expected_difficulty": "medium", "lang": "es"}
+{"id": "w26", "text": "sisi pero primero digame cuanto es el envio", "expected": {"intent": "duda", "direccion_nueva": null}, "expected_difficulty": "hard", "lang": "es"}
+{"id": "w27", "text": "no lo cancele, mejor cambienme la direccion a Transversal 6 #8-9", "expected": {"intent": "cambia_direccion", "direccion_nueva": "Transversal 6 #8-9"}, "expected_difficulty": "hard", "lang": "es"}
+{"id": "w28", "text": "vale confirmado, entregenlo en la porteria", "expected": {"intent": "confirma", "direccion_nueva": null}, "expected_difficulty": "medium", "lang": "es"}
+{"id": "w29", "text": "no me llego notificacion del pago, eso ya se hizo?", "expected": {"intent": "duda", "direccion_nueva": null}, "expected_difficulty": "hard", "lang": "es"}
+{"id": "w30", "text": "cancelalo ya compre lo mismo en otra tienda mas barato", "expected": {"intent": "cancela", "direccion_nueva": null}, "expected_difficulty": "medium", "lang": "es"}

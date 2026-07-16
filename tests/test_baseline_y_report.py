@@ -8,14 +8,14 @@ from tests.test_regression import make_metrics
 
 
 def make_result(case_id: str = "c1", correct: bool = True) -> CaseResult:
+    expected = {"category": "billing", "urgency": "normal"}
+    predicted = {"category": "billing" if correct else "other", "urgency": "normal"}
     return CaseResult(
         case_id=case_id,
-        expected_category="billing",
-        predicted_category="billing" if correct else "other",
-        expected_urgency="normal",
-        predicted_urgency="normal",
-        category_correct=correct,
-        urgency_correct=correct,
+        expected=expected,
+        predicted=predicted,
+        field_correct={k: predicted[k] == v for k, v in expected.items()},
+        all_correct=correct,
         parse_error=None,
         difficulty="easy",
         cost_usd=0.001,
@@ -54,7 +54,7 @@ def test_failed_cases(tmp_path):
 
 def test_markdown_sin_baseline():
     md = to_markdown(make_metrics())
-    assert "Accuracy (categoría)" in md
+    assert "Accuracy global" in md
     assert "Baseline" not in md
 
 

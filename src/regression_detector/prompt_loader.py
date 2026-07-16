@@ -21,6 +21,7 @@ class FewShot(BaseModel):
 class PromptConfig(BaseModel):
     id: str
     version: int = Field(ge=1)
+    task: str
     description: str = ""
     system: str
     few_shots: list[FewShot] = []
@@ -42,6 +43,6 @@ def render_user_prompt(config: PromptConfig, text: str) -> str:
     """Construye el prompt de usuario con few-shots incluidos."""
     parts: list[str] = []
     for shot in config.few_shots:
-        parts.append(f"<ejemplo>\nEmail: {shot.input}\nRespuesta: {shot.output}\n</ejemplo>")
-    parts.append(f"Email: {text}\nRespuesta:")
+        parts.append(f"<ejemplo>\nMensaje: {shot.input}\nRespuesta: {shot.output}\n</ejemplo>")
+    parts.append(f"Mensaje: {text}\nRespuesta:")
     return "\n\n".join(parts)
